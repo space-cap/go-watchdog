@@ -46,23 +46,24 @@ go build -o bin/agent.exe ./agent
 ```
 
 ### 2.2. 크로스 컴파일 (Windows에서 Ubuntu/Linux용 바이너리 생성)
-Windows에서 빌드하되, 실제 구동할 대상 서버가 Ubuntu인 경우 다음 명령어를 실행합니다. CGO가 필요 없는 코드이므로 컴파일러 설치 없이 즉시 실행 가능합니다.
+Windows에서 빌드하되, 실제 구동할 대상 서버가 Ubuntu인 경우 아래 스크립트를 사용하거나 직접 환경 변수를 설정하여 빌드합니다.
 
+#### 💡 [추천] 자동 빌드 스크립트 사용
+프로젝트 루트 디렉토리에 포함된 스크립트를 사용하면 손쉽게 원클릭으로 빌드할 수 있습니다.
+- **CMD 및 윈도우 탐색기:** `build_linux.bat` 파일을 더블 클릭하거나 CMD에서 실행
+- **PowerShell:** `.\build_linux.ps1` 실행
+
+#### 💻 수동 수식 실행 (PowerShell)
 ```powershell
-# 터미널 세션에 Go PATH 지정 (필요시)
-$env:Path = "H:\Program Files\Go\bin;" + $env:Path
-
 # Linux 실행 환경(GOOS=linux, GOARCH=amd64)으로 설정 후 빌드
 $env:GOOS="linux"
 $env:GOARCH="amd64"
 
-# 서버 빌드 (확장자 없음)
+# 서버 및 에이전트 빌드 (확장자 없음)
 go build -o bin/server ./server
-
-# 에이전트 빌드 (확장자 없음)
 go build -o bin/agent ./agent
 
-# 빌드 완료 후 환경 변수 원상 복구 (기본값 Windows)
+# 환경 변수 원상 복구
 $env:GOOS=""
 $env:GOARCH=""
 ```
