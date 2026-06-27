@@ -1,3 +1,5 @@
+[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+
 Write-Host "=========================================" -ForegroundColor Cyan
 Write-Host " go-watchdog Linux 바이너리 크로스 빌드 시작" -ForegroundColor Cyan
 Write-Host "=========================================" -ForegroundColor Cyan
