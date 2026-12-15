@@ -1,5 +1,7 @@
 {
   "portal_url": "https://watchdog-hq.vercel.app",
   "checker_token": "watchdog-secret-token",
-  "sync_interval_seconds": 30
+  "sync_interval_seconds": 30,
+  "batch_flush_seconds": 3,
+  "batch_max_size": 50
 }

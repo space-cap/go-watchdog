@@ -13,6 +13,8 @@ type Config struct {
 	PortalURL           string `json:"portal_url"`
 	CheckerToken        string `json:"checker_token"`
 	SyncIntervalSeconds int    `json:"sync_interval_seconds"`
+	BatchFlushSeconds   int    `json:"batch_flush_seconds"`
+	BatchMaxSize        int    `json:"batch_max_size"`
 }
 
 func main() {
@@ -21,11 +23,13 @@ func main() {
 
 	log.Println("[Go-Checker] Starting watchdog-checker daemon...")
 
-	// Load configuration
+	// Load configuration with sensible defaults
 	cfg := Config{
 		PortalURL:           "http://localhost:3088",
 		CheckerToken:        "watchdog-secret-token",
 		SyncIntervalSeconds: 30,
+		BatchFlushSeconds:   3,
+		BatchMaxSize:        50,
 	}
 
 	configFile, err := os.Open(*configPath)
@@ -40,7 +44,13 @@ func main() {
 		log.Printf("[Go-Checker] [Warning] Config file not found at %s, using defaults", *configPath)
 	}
 
-	runner := NewCheckerRunner(cfg.PortalURL, cfg.CheckerToken, cfg.SyncIntervalSeconds)
+	runner := NewCheckerRunner(
+		cfg.PortalURL,
+		cfg.CheckerToken,
+		cfg.SyncIntervalSeconds,
+		cfg.BatchFlushSeconds,
+		cfg.BatchMaxSize,
+	)
 	runner.Start()
 
 	// Wait for OS shutdown signal
