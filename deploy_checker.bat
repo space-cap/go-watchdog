@@ -16,7 +16,7 @@ set SERVER_USER=ubuntu
 set TARGET_DIR=/home/ubuntu/watchdog-checker
 
 echo 1. Preparing remote directory and stopping existing watchdog-checker...
-ssh -n -i %KEY_PATH% %SERVER_USER%@%SERVER_IP% "mkdir -p %TARGET_DIR% && (sudo systemctl stop watchdog-checker 2>/dev/null || true) && (pkill -f watchdog-checker 2>/dev/null || true)"
+ssh -n -i %KEY_PATH% %SERVER_USER%@%SERVER_IP% "mkdir -p %TARGET_DIR% && (sudo systemctl stop watchdog-checker 2>/dev/null || true) && (pkill -x watchdog-checker 2>/dev/null || true)"
 if %ERRORLEVEL% neq 0 (
     echo [ERROR] SSH connection failed!
     pause
