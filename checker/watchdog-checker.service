@@ -1,0 +1,17 @@
+[Unit]
+Description=watchdog Go Checker Node
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/home/ubuntu/watchdog-checker
+ExecStart=/home/ubuntu/watchdog-checker/watchdog-checker -config /home/ubuntu/watchdog-checker/config.json
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

@@ -33,6 +33,15 @@ if %ERRORLEVEL% neq 0 (
     goto error
 )
 
+echo 4. Building watchdog-checker (for Linux)...
+set GOOS=linux
+set GOARCH=amd64
+go build -o bin/watchdog-checker ./checker
+if %ERRORLEVEL% neq 0 (
+    echo [ERROR] Failed to build Linux checker!
+    goto error
+)
+
 :: Restore environment variables
 set GOOS=
 set GOARCH=
@@ -43,6 +52,7 @@ echo Binaries are located in the "bin" directory:
 echo   - bin/watchdog-server (Linux Server)
 echo   - bin/watchdog-agent.exe (Windows Agent)
 echo   - bin/watchdog-agent (Linux Agent)
+echo   - bin/watchdog-checker (Linux Checker)
 echo ===================================================
 pause
 exit /b 0
