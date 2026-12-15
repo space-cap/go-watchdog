@@ -33,18 +33,19 @@ if %ERRORLEVEL% neq 0 (
 
 echo 3. Uploading config.json only if it does not already exist on server...
 ssh -n -i %KEY_PATH% %SERVER_USER%@%SERVER_IP% "test -f %TARGET_DIR%/config.json"
-if %ERRORLEVEL% neq 0 (
-    echo    No remote config.json found. Uploading checker\config.json...
-    scp -i %KEY_PATH% checker\config.json %SERVER_USER%@%SERVER_IP%:%TARGET_DIR%/config.json
-    if %ERRORLEVEL% neq 0 (
-        echo [ERROR] config.json SCP transfer failed!
-        pause
-        exit /b 1
-    )
-) else (
+if %ERRORLEVEL% equ 0 (
     echo    Existing remote config.json preserved.
+    goto upload_service
+)
+echo    No remote config.json found. Uploading checker\config.json...
+scp -i %KEY_PATH% checker\config.json %SERVER_USER%@%SERVER_IP%:%TARGET_DIR%/config.json
+if %ERRORLEVEL% neq 0 (
+    echo [ERROR] config.json SCP transfer failed!
+    pause
+    exit /b 1
 )
 
+:upload_service
 echo 4. Uploading systemd unit file...
 scp -i %KEY_PATH% checker\watchdog-checker.service %SERVER_USER%@%SERVER_IP%:%TARGET_DIR%/watchdog-checker.service
 if %ERRORLEVEL% neq 0 (
