@@ -1,5 +1,5 @@
 {
-  "portal_url": "http://localhost:3088",
+  "portal_url": "https://watchdog-hq.vercel.app",
   "checker_token": "watchdog-secret-token",
   "sync_interval_seconds": 30
 }
