@@ -1,5 +1,5 @@
 {
-  "portal_url": "https://watchdog-hq.vercel.app",
+  "portal_url": "https://watchdog.pl3.kr",
   "checker_token": "watchdog-secret-token",
   "sync_interval_seconds": 30,
   "batch_flush_seconds": 3,
